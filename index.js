@@ -24,3 +24,7 @@ var randomImageSource= "images/"+randomImage;
 var image1 = document.querySelectorAll("img")[1]; // used All to get both the images so I use it later.
 
 image1.setAttribute("src", randomImageSource);
+
+document.querySelector(".play-button").addEventListener("click", function(){
+    location.reload();
+})
