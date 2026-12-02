@@ -1,30 +1,51 @@
+//function to randomly set image
+function setImage(images) {
+  var randomNumber;
+  randomNumber = Math.floor(Math.random() * 6) + 1;
+  var randomImage = "dice" + randomNumber + ".png";
+  var randomImageSource = "images/" + randomImage;
+  var image = document.querySelectorAll("img")[images];
+  image.setAttribute("src", randomImageSource);
+  return randomNumber;
+}
 
-var randomNumber1;
-randomNumber1 = Math.floor(Math.random()*6)+1;
+function whoWon(difference){
+    switch(difference){
+        case 0:
+            return "Draw!, No one won.";
+        case -1:
+            return "Player 2 have Won!";
+        case 1:
+            return "Player 1 have Won!";
+        default:
+            return "Try again!";
+    }
+}
+document.querySelector(".play-button").addEventListener("click", function () {
+  //set image 1
 
-var randomImage = "dice"+randomNumber1+".png";
+  var player1 = setImage(0);
 
-var randomImageSource= "images/"+randomImage;
+  //set image 2
 
-//set the image to random image 
-var image1 = document.querySelectorAll("img")[0]; // used All to get both the images so I use it later.
+  var player2 = setImage(1);
+  var score;
+  if(player1>player2){
+    score = 1;
+  }
+  else if(player1<player2){
+    score = -1;
 
-image1.setAttribute("src", randomImageSource);
+  }
+  else{
+    score =0;
+  }
+  
+  var game = whoWon(score);
+  document.querySelector("h1").innerHTML = game;
 
-//set the second image to random
+});
 
-var randomNumber2;
-randomNumber2 = Math.floor(Math.random()*6)+1;
-
-var randomImage = "dice"+randomNumber2+".png";
-
-var randomImageSource= "images/"+randomImage;
-
-//set the image to random image 
-var image1 = document.querySelectorAll("img")[1]; // used All to get both the images so I use it later.
-
-image1.setAttribute("src", randomImageSource);
-
-document.querySelector(".play-button").addEventListener("click", function(){
+document.querySelector(".resume-button").addEventListener("click", function(){
     location.reload();
 })

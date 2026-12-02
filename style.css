@@ -29,15 +29,17 @@ p{
     font-size: 12px;
 
 }
-.play-button{
+.button-container {
     display: flex;
     justify-content: center;
     margin-top: 57px;
+    gap: 20px;
 }
-.play-button button{
+.button-container .play-button, .resume-button{
     font-size: 20px;
     font-weight: bold;
     font-family: cursive;
     background-color: bisque;
     border-radius: 10%;
+
 }
